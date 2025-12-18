@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Blog</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- NAVBAR -->
+  <nav class="bg-white shadow">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="/blogs" class="text-xl font-bold text-indigo-600">MyBlog</a>
+      <div class="space-x-4">
+        <a href="/blogs" class="text-sm font-medium text-gray-600 hover:underline">All Blogs</a>
+        <a href="/UserDashBoard" class="text-sm font-medium text-gray-600 hover:underline">Dashboard</a>
+        <a href="/logout" class="px-4 py-2 text-sm bg-red-500 text-white rounded-lg hover:bg-red-600">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="max-w-3xl mx-auto mt-10 bg-white shadow-xl rounded-2xl p-8">
+
+    <h1 class="text-3xl font-bold text-gray-800 mb-6">Edit Blog</h1>
+
+    <form action="/blogs/edit/<%= blog._id %>?_method=PUT" method="POST" enctype="multipart/form-data" class="space-y-6">
+
+      <!-- TITLE -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Title</label>
+        <input
+          type="text"
+          name="title"
+          value=<%= blog.title %>
+          required
+          class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+        />
+      </div>
+
+      <!-- CONTENT -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Content</label>
+        <textarea
+          name="content"
+          rows="8"
+          required
+          class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+        ><%= blog.content %></textarea>
+      </div>
+
+      <!-- CURRENT IMAGE -->
+      <% if (blog.image && blog.image.length > 0) { %>
+        <div>
+          <p class="text-sm text-gray-600 mb-2">Current Image</p>
+          <% if (Array.isArray(blog.image)) { %>
+            <% blog.image.forEach(function(img) { %>
+              <img src="<%= img.url %>" class="rounded-lg max-h-60 mb-2">
+            <% }); %>
+          <% } else { %>
+            <img src="<%= blog.image.url || blog.image %>" class="rounded-lg max-h-60">
+          <% } %>
+        </div>
+      <% } %>
+
+      <!-- IMAGE UPDATE -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Update Image <span class="text-gray-400">(optional)</span>
+        </label>
+        <input
+          type="file"
+          name="image"
+          accept="image/*"
+          class="w-full border rounded-lg p-2"
+        />
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="flex justify-between items-center">
+        <a href="/blogs/<%= blog._id %>" class="text-gray-600 hover:underline">
+          ← Cancel
+        </a>
+        <button
+          type="submit"
+          class="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700"
+        >
+          Update Blog
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+</body>
+</html>

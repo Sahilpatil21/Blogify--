@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Blogify</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-indigo-600">Blogify</h1>
+      <div class="space-x-4">
+        <span class="text-sm font-medium text-gray-600">Welcome, <%= user.name %></span>
+        <a href="/logout" class="px-4 py-2 text-sm font-medium bg-red-500 text-white rounded-lg hover:bg-red-600">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard -->
+  <section class="max-w-7xl mx-auto px-6 py-10">
+    <h2 class="text-3xl font-bold mb-8">Dashboard</h2>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+      <div class="bg-white rounded-xl shadow p-6">
+        <h3 class="text-lg font-semibold">Your Blogs</h3>
+        <p class="text-3xl font-bold text-indigo-600 mt-2"><%= stats.blogs %></p>
+      </div>
+      <div class="bg-white rounded-xl shadow p-6">
+        <h3 class="text-lg font-semibold">Comments</h3>
+        <p class="text-3xl font-bold text-indigo-600 mt-2"><%= stats.comments %></p>
+      </div>
+      <div class="bg-white rounded-xl shadow p-6">
+        <h3 class="text-lg font-semibold">Joined</h3>
+        <p class="text-xl font-medium mt-3"><%= user.joinDate %></p>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex flex-wrap gap-4 mb-10">
+      <a href="/blogs/new" class="px-6 py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700">+ Create New Blog</a>
+      <a href="/blogs" class="px-6 py-3 bg-white border rounded-lg font-semibold hover:bg-gray-50">View All Blogs</a>
+    </div>
+
+    <!-- Blog List -->
+    <div>
+      <h3 class="text-2xl font-semibold mb-4">Your Recent Blogs</h3>
+
+      <% if (blogs.length === 0) { %>
+        <p class="text-gray-600">You haven’t created any blogs yet.</p>
+      <% } else { %>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <% blogs.forEach(blog => { %>
+            <div class="bg-white rounded-xl shadow p-6">
+              <h4 class="text-xl font-bold mb-2"><%= blog.title %></h4>
+              <p class="text-gray-600 mb-4">
+  <%= (blog.content || '').substring(0, 100) %>...
+</p>
+              <div class="flex justify-between items-center">
+                <a href="/blogs/<%= blog._id %>" class="text-indigo-600 font-medium hover:underline">Read</a>
+                <div class="space-x-3">
+                  <a href="/blogs/edit/<%= blog._id %>" class="text-sm text-green-600 hover:underline">Edit</a>
+                  <a href="/blogs/delete/<%= blog._id %>" class="text-sm text-red-600 hover:underline">Delete</a>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+</body>
+</html>

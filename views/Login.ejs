@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Blogify</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-indigo-600">Blogify</h1>
+      <div class="space-x-4">
+        <a href="/login" class="px-4 py-2 text-sm font-medium bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Login</a>
+        <a href="/register" class="px-4 py-2 text-sm font-medium text-indigo-600 hover:underline">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Login Section -->
+  <section class="relative min-h-screen flex items-center justify-center">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085" alt="Login Cover" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+    </div>
+
+    <div class="relative bg-white rounded-2xl shadow-xl w-full max-w-md p-8">
+      <h2 class="text-3xl font-bold text-center text-indigo-600 mb-6">Welcome Back</h2>
+
+      <form action="/login" method="POST" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">Email</label>
+          <input type="email" name="email" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-1">Password</label>
+          <input type="password" name="pass" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <button type="submit" class="w-full py-2 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700">Login</button>
+      </form>
+
+      <p class="text-sm text-center text-gray-600 mt-4">
+        Don’t have an account?
+        <a href="/register" class="text-indigo-600 font-medium hover:underline">Register</a>
+      </p>
+    </div>
+  </section>
+
+</body>
+</html>

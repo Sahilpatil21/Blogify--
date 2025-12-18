@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blogify | Share Your Thoughts</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-indigo-600">Blogify</h1>
+      <div class="space-x-4">
+        <a href="/login" class="px-4 py-2 text-sm font-medium text-indigo-600 hover:underline">Login</a>
+        <a href="/register" class="px-4 py-2 text-sm font-medium bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f" alt="Blog Cover" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-6 py-32 text-center text-white">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">Create, Share & Explore Blogs</h2>
+      <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">Write your own blogs, update them anytime, comment on others' posts and grow your audience.</p>
+      <div class="space-x-4">
+        <a href="/register" class="px-6 py-3 bg-indigo-600 rounded-lg font-semibold hover:bg-indigo-700">Get Started</a>
+        <a href="/login" class="px-6 py-3 bg-white text-indigo-600 rounded-lg font-semibold hover:bg-gray-100">Login</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <h3 class="text-3xl font-bold text-center mb-12">Why Choose Blogify?</h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-xl shadow-md text-center">
+          <h4 class="text-xl font-semibold mb-2">Create Blogs</h4>
+          <p class="text-gray-600">Easily write and publish your blogs using a clean editor.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-md text-center">
+          <h4 class="text-xl font-semibold mb-2">Update & Delete</h4>
+          <p class="text-gray-600">Full control over your content — update or delete anytime.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-md text-center">
+          <h4 class="text-xl font-semibold mb-2">Comment System</h4>
+          <p class="text-gray-600">Engage with others by commenting on their blogs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300 py-6">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <p>&copy; <%= new Date().getFullYear() %> Blogify. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
